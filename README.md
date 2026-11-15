@@ -42,6 +42,26 @@ Two strictly separated portals on one API:
  Docker images on GHCR · deploy and backup scripts
 ```
 
+## Screenshots
+
+Taken from a local copy of the app loaded with invented demo data: every name, email, phone number and amount below is fictional. The interface is in French because that is the agency's working language.
+
+**Case pipeline:** how many files sit at each of the 7 phases, follow-up status and items needing attention.
+
+![Pipeline dashboard](screenshots/pipeline.jpg)
+
+**A candidate file:** the phase stepper (a phase can only start once its prerequisites are done), contract and translation status, documents and workflow automation.
+
+![Candidate file](screenshots/candidate.jpg)
+
+**Incoming leads** from the public "profile study" form, with WhatsApp follow-up and how long each one has waited.
+
+![Leads](screenshots/leads.jpg)
+
+**Finance:** cash flow over 6 months and receivables (invoiced, collected, still due).
+
+![Finance](screenshots/finance.jpg)
+
 ## Engineering decisions worth a look
 
 **A pipeline that cannot lie.** The case pipeline is a dependency graph defined in config (7 phases: preparation, language test and legalisation in parallel, pre-enrolment, admission, visa, done). A phase's completion is never stored: it is recomputed from the underlying records on every read, so the status cannot drift from reality. Moving a case forward goes through one gate that refuses (HTTP 422) when dependencies are unmet. An admin can override, but only with a written reason that is recorded. Adding a phase is a config change, not a code change.
